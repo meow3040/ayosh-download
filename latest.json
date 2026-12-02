@@ -4,5 +4,14 @@
   "version": "1.0.0",
   "page": "https://meow3040.github.io/ayosh-download/"
  },
- "updated": "2026-12-02T06:41:20Z"
+ "updated": "2026-12-02T07:20:18Z",
+ "mac": {
+  "version": "0.9.0",
+  "date": "2026-12-02T07:07:45Z",
+  "size": 8705742170,
+  "manifest": "https://github.com/meow3040/ayosh-download/releases/download/v0.9.0/manifest-mac.json",
+  "installer": "https://github.com/meow3040/ayosh-download/releases/download/v0.9.0/AYOSH-mac.dmg",
+  "installer_size": 13056668,
+  "launcher_version": "1.0.0"
+ }
 }
