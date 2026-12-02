@@ -34,7 +34,7 @@
   .hero { position: relative; min-height: 640px; display: flex; align-items: center; overflow: hidden; background: var(--bg-deep); }
   .hero::before { content: ""; position: absolute; inset: 0; background: url("assets/img/hero.jpg") center 70% / cover no-repeat; opacity: .9; }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,16,20,.1) 0%, rgba(16,16,20,.45) 42%, rgba(16,16,20,.82) 72%, var(--bg) 100%); }
-  .hero .wrap { position: relative; z-index: 1; text-align: center; padding-top: 80px; padding-bottom: 56px; }
+  .hero .wrap { position: relative; z-index: 1; text-align: center; padding-top: 120px; padding-bottom: 56px; }
   .wordmark { font-size: clamp(72px, 15vw, 150px); line-height: .9; letter-spacing: .14em; margin: 0 0 0 -.14em; direction: ltr; text-shadow: 0 6px 40px rgba(0,0,0,.45); }
   .bar { width: min(420px, 62%); height: 10px; margin: 18px auto 14px; background: var(--accent); clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
   .sub { color: var(--accent); font-weight: 700; font-size: 22px; margin: 0 0 18px; }
@@ -99,7 +99,48 @@
   footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: 13px; }
   footer p { margin: 0 0 8px; }
 
+  /* top bar */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 10; height: 60px; display: flex; align-items: center;
+         background: rgba(16,16,20,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(44,44,56,.6); }
+  .nav .wrap { display: flex; align-items: center; gap: 22px; width: 100%; }
+  .nav .brand { font: 700 24px/1 "Barlow Condensed", sans-serif; letter-spacing: .14em; color: var(--text); direction: ltr; }
+  .nav .brand::after { content: ""; display: block; height: 3px; margin-top: 3px; background: var(--accent); }
+  .nav .links { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+  .nav .links::-webkit-scrollbar { display: none; }
+  .nav .links a { color: #cfcfd8; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .nav .links a:hover { color: var(--accent); }
+  .nav .get { background: var(--accent); color: #fff; font-weight: 800; font-size: 15px; padding: 9px 16px; border-radius: var(--radius); white-space: nowrap; }
+  .nav .get:hover { background: var(--accent-hover); color: #fff; }
+  section[id] { scroll-margin-top: 64px; }
+
+  /* features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature { background: var(--panel); border-radius: var(--radius); padding: 24px 22px; }
+  .feature svg { width: 34px; height: 34px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 12px; }
+  .feature h3 { margin: 0 0 6px; font-size: 19px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* auto update strip */
+  .auto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+  .auto div { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; color: var(--muted); font-size: 15px; }
+  .auto b { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
+
+  /* what's new */
+  .news { display: grid; gap: 14px; }
+  .release { background: var(--panel); border-radius: var(--radius); padding: 20px 22px; border-right: 3px solid var(--accent); }
+  .release h3 { margin: 0 0 2px; font: 700 26px/1.1 "Barlow Condensed", "Heebo", sans-serif; letter-spacing: .03em; }
+  .release time { color: var(--muted); font-size: 14px; }
+  .release ul { margin: 10px 0 0; padding: 0 20px 0 0; color: #d6d6de; font-size: 15px; }
+  .release li { margin: 3px 0; }
+  .release.older { opacity: .8; }
+
+  @media (max-width: 900px) {
+    .features { grid-template-columns: 1fr 1fr; }
+  }
   @media (max-width: 760px) {
+    .nav .links { display: none; }
+    .nav .wrap { justify-content: space-between; }
+    .features, .auto { grid-template-columns: 1fr; }
     section { padding: 52px 0; }
     .hero { min-height: 560px; }
     .heroes { grid-template-columns: 1fr; }
@@ -114,6 +155,22 @@
 </style>
 </head>
 <body>
+
+<nav class="nav" aria-label="ניווט">
+  <div class="wrap">
+    <a class="brand" href="#">AYOSH</a>
+    <div class="links">
+      <a href="#features">המשחק</a>
+      <a href="#heroes">הגיבורים</a>
+      <a href="#gallery">תמונות</a>
+      <a href="#news">מה חדש</a>
+      <a href="#install">התקנה</a>
+      <a href="#requirements">דרישות</a>
+      <a href="#faq">שאלות</a>
+    </div>
+    <a class="get" href="#" id="nav-get">הורדה</a>
+  </div>
+</nav>
 
 <header class="hero">
   <div class="wrap">
@@ -133,11 +190,45 @@
 </header>
 
 <main>
+  <section id="features">
+    <div class="wrap">
+      <div class="kicker">המשחק</div>
+      <h2>עולם פתוח אמיתי</h2>
+      <p class="lead">AYOSH הוא משחק עולם פתוח בדרום יהודה. כל כביש, גבעה וכפר בנויים מנתונים אמיתיים — ואפשר לנסוע, לטוס וללכת בהם לאן שרוצים.</p>
+      <div class="features">
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+          <h3>מפה 1:1</h3><p>26 על 26 קילומטר: גוש עציון, אפרת, בית לחם, הרודיון, ביתר עילית, חלחול וקריית ארבע — ממפות OpenStreetMap ומודל גובה לווייני.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5M13.5 15.2c.9-.8 2-1.2 3.5-1.2 2.3 0 4 1.7 4.5 4.5"/></svg>
+          <h3>שלושה גיבורים</h3><p>תירוש, אמיר ואיתי — לכל אחד בית, משימות וחיים משלו. מחליפים ביניהם בכל רגע.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M3 16l2-6a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 10l2 6v3h-3v-2H6v2H3z"/><circle cx="7.5" cy="13.5" r=".8"/><circle cx="16.5" cy="13.5" r=".8"/></svg>
+          <h3>רכבים ומסוק</h3><p>תנועה אמיתית על רשת הכבישים, ג׳יפים ורכבים שנפגעים ומתפוצצים, ומסוק לטיסה מעל ההרים.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h13l2 2h3v3h-6l-1 3h-3l1-3H6l-1 4H3z"/><path d="M8 9V7h4v2"/></svg>
+          <h3>נשק וחנויות</h3><p>חמישה כלי נשק עם רתע וטעינה, חנויות נשק, בנקים ומכולות שנכנסים אליהם, ובסיס חטיבת עציון.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <h3>יום ולילה</h3><p>שקיעות על הרי יהודה, פנסי רחוב וחלונות דולקים בלילה, ותאורה מלאה של Unreal Engine 5.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <h3>משימות ו-GPS</h3><p>משימות במקומות אמיתיים, מפה מלאה בעברית עם ניווט, טלפון במשחק, משטרה ורמת מבוקשות.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="install">
     <div class="wrap">
       <div class="kicker">התקנה</div>
       <h2>שלוש דקות ואתם בפנים</h2>
-      <p class="lead">מורידים מתקין קטן. הוא מתקין את המשגר של AYOSH, והמשגר מוריד את המשחק עצמו, בודק כל קובץ ומעדכן לבד כשיוצאת גרסה חדשה. הורדה שנקטעה ממשיכה מאותה נקודה.</p>
+      <p class="lead">מורידים מתקין קטן. הוא מתקין את המשגר של AYOSH, והמשגר מוריד את המשחק עצמו מיד בפתיחה הראשונה.</p>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tab-mac" aria-selected="true" aria-controls="steps-mac">Mac</button>
         <button class="tab" role="tab" id="tab-windows" aria-selected="false" aria-controls="steps-windows">Windows</button>
@@ -148,7 +239,7 @@
           <div class="step"><h3>מורידים ופותחים</h3><p>מורידים את <code>AYOSH-mac.dmg</code> ולוחצים עליו פעמיים.</p></div>
           <div class="step"><h3>גוררים ל-Applications</h3><p>גוררים את האייקון של AYOSH אל התיקייה Applications שבחלון.</p></div>
           <div class="step"><h3>פתיחה ראשונה</h3><p>macOS יגיד שהוא לא יכול לבדוק את האפליקציה: לוחצים "סיום", פותחים <b>הגדרות המערכת ← פרטיות ואבטחה</b>, גוללים למטה ולוחצים <b>"לפתוח בכל זאת"</b> ליד AYOSH.</p></div>
-          <div class="step"><h3>נרשמים ומשחקים</h3><p>יוצרים משתמש, לוחצים "הורדת המשחק", ואחרי ההורדה — "שחק".</p></div>
+          <div class="step"><h3>נרשמים ומשחקים</h3><p>המשחק מתחיל לרדת לבד. בינתיים יוצרים משתמש, ובסוף ההורדה לוחצים "שחק".</p></div>
         </div>
         <div class="note">האזהרה של macOS מופיעה כי המשחק לא חתום בתעודת מפתח בתשלום של Apple, והיא מופיעה רק בפעם הראשונה. דרך מהירה מהטרמינל: <code>xattr -dr com.apple.quarantine /Applications/AYOSH.app</code></div>
       </div>
@@ -158,9 +249,14 @@
           <div class="step"><h3>מורידים ומריצים</h3><p>מורידים את <code>AYOSH-Setup.exe</code> ופותחים אותו.</p></div>
           <div class="step"><h3>אם Windows עוצר</h3><p>במסך "Windows הגן על המחשב שלך" לוחצים <b>"מידע נוסף"</b> ואז <b>"הפעל בכל זאת"</b>.</p></div>
           <div class="step"><h3>מתקינים</h3><p>"הבא" עד הסוף. לא צריך הרשאות מנהל, ונוצר קיצור דרך בשולחן העבודה.</p></div>
-          <div class="step"><h3>נרשמים ומשחקים</h3><p>יוצרים משתמש, לוחצים "הורדת המשחק", ואחרי ההורדה — "שחק".</p></div>
+          <div class="step"><h3>נרשמים ומשחקים</h3><p>המשחק מתחיל לרדת לבד. בינתיים יוצרים משתמש, ובסוף ההורדה לוחצים "שחק".</p></div>
         </div>
         <div class="note">האזהרה של Windows SmartScreen מופיעה לתוכנות חדשות בלי חתימה דיגיטלית בתשלום. אם Windows יבקש להתקין רכיבי Visual C++ בהפעלה הראשונה של המשחק — מאשרים.</div>
+      </div>
+      <div class="auto">
+        <div><b>מתעדכן לבד</b>כשיוצאת גרסה חדשה המשגר מוריד אותה לבד — כשהוא נפתח ופעם בחצי שעה — ורק את הקבצים שהשתנו.</div>
+        <div><b>הורדה שלא נשברת</b>אם האינטרנט נפל באמצע, ההורדה ממשיכה מאותה נקודה. כל קובץ נבדק לפני שהוא נכנס למשחק.</div>
+        <div><b>גם המשגר מתעדכן</b>משגר חדש מחליף את עצמו לבד ונפתח מחדש — לא צריך להוריד מתקין שוב.</div>
       </div>
     </div>
   </section>
@@ -184,6 +280,15 @@
       <h2>דרום יהודה, אחד לאחד</h2>
       <p class="lead">כבישים, גשרים ומנהרות מ-OpenStreetMap, גבעות ממודל גובה לווייני, כ-97 אלף בניינים, טרסות וכרמי זיתים. חנויות נשק, בנקים ומכולות, בסיס צבאי, תנועה והולכי רגל, יום ולילה.</p>
       <div class="gallery" id="shots"></div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="kicker">מה חדש</div>
+      <h2>גרסאות ועדכונים</h2>
+      <p class="lead">כל גרסה חדשה מגיעה אוטומטית דרך המשגר, ל-Windows ול-Mac.</p>
+      <div class="news" id="news-list"></div>
     </div>
   </section>
 
@@ -232,7 +337,7 @@
 
 <footer>
   <div class="wrap">
-    <p>AYOSH <span id="foot-version"></span> · משחק עצמאי. כל הדמויות והאירועים במשחק בדיוניים.</p>
+    <p>AYOSH <span id="foot-version"></span> · משחק עצמאי. כל הדמויות והאירועים במשחק בדיוניים. · <a href="https://github.com/meow3040/ayosh-download/releases">כל הגרסאות</a></p>
     <p>נתוני מפה © תורמי OpenStreetMap (ODbL). מודל גובה: Copernicus DEM GLO-30 © DLR e.V. 2010-2014 ו-© Airbus Defence and Space GmbH 2014-2018, באדיבות תוכנית Copernicus של האיחוד האירופי ו-ESA. דמויות מבוססות על נכסי MakeHuman (CC0). גופנים: Barlow Condensed, Heebo, Noto Sans Hebrew (SIL Open Font License).</p>
     <p dir="ltr" style="text-align:right">AYOSH uses the Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.</p>
   </div>
@@ -276,6 +381,7 @@
     var other = feed && feed[otherKey];
     var btn = el("dl");
     if (mine && mine.installer) {
+      el("nav-get").href = mine.installer;
       btn.href = mine.installer;
       btn.removeAttribute("aria-disabled");
       btn.innerHTML = (os === "mac" ? ICON_APPLE : ICON_WIN) + "<span>הורדה ל-" + NAMES[os] + "</span>";
@@ -306,12 +412,30 @@
       if (i === 0) f.className = "wide";
       var img = document.createElement("img");
       img.src = s.src; img.alt = s.alt || ""; img.loading = "lazy";
-      f.appendChild(img);
+      var a = document.createElement("a"); a.href = s.src; a.target = "_blank"; a.rel = "noopener";
+      a.appendChild(img);
+      f.appendChild(a);
       box.appendChild(f);
     });
   }
 
+  function news(list) {
+    var box = el("news-list");
+    (list || []).slice(0, 6).forEach(function (r, i) {
+      var d = document.createElement("article");
+      d.className = "release" + (i ? " older" : "");
+      var h = document.createElement("h3"); h.textContent = "AYOSH " + r.version; d.appendChild(h);
+      var t = document.createElement("time"); t.textContent = (r.date || "").split("-").reverse().join("."); d.appendChild(t);
+      var ul = document.createElement("ul");
+      (r.notes || []).forEach(function (n) { var li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
+      d.appendChild(ul);
+      box.appendChild(d);
+    });
+  }
+
+  el("nav-get").onclick = function (e) { if (el("nav-get").getAttribute("href") === "#") { e.preventDefault(); location.hash = "install"; } };
   gallery();
+  fetch("changelog.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).then(news).catch(function () {});
   fetch("latest.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(render)
