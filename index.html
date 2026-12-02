@@ -385,8 +385,9 @@
       btn.href = mine.installer;
       btn.removeAttribute("aria-disabled");
       btn.innerHTML = (os === "mac" ? ICON_APPLE : ICON_WIN) + "<span>הורדה ל-" + NAMES[os] + "</span>";
-      el("dl-meta").innerHTML = "גרסה <b>" + mine.version + "</b> · מתקין " + size(mine.installer_size) +
-        " · המשחק " + size(mine.size) + " יורד דרך המשגר";
+      // <bdi>: "8.1 GB" stays in one piece inside the Hebrew line
+      el("dl-meta").innerHTML = "גרסה <b>" + mine.version + "</b> · מתקין <bdi>" + size(mine.installer_size) +
+        "</bdi> · המשחק <bdi>" + size(mine.size) + "</bdi> יורד דרך המשגר";
       el("foot-version").textContent = mine.version;
     } else {
       btn.removeAttribute("href");
@@ -401,7 +402,7 @@
     ["mac", "windows"].forEach(function (k) {
       var f = feed && feed[k];
       var need = document.querySelector(".need-" + (k === "mac" ? "mac" : "win"));
-      if (f && f.size && need) need.textContent = "כ-" + Math.ceil(f.size * 1.15 / 1073741824 + 0.5) + " GB";
+      if (f && f.size && need) need.innerHTML = "כ-<bdi>" + Math.ceil(f.size * 1.15 / 1073741824 + 0.5) + " GB</bdi>";
     });
   }
 
