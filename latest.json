@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "page": "https://meow3040.github.io/ayosh-download/"
  },
- "updated": "2026-12-02T07:36:07Z",
+ "updated": "2026-12-02T17:11:06Z",
  "mac": {
   "version": "0.9.0",
   "date": "2026-12-02T07:07:45Z",
@@ -12,6 +12,15 @@
   "manifest": "https://github.com/meow3040/ayosh-download/releases/download/v0.9.0/manifest-mac.json",
   "installer": "https://github.com/meow3040/ayosh-download/releases/download/v0.9.0/AYOSH-mac.dmg",
   "installer_size": 13060679,
+  "launcher_version": "1.0.1"
+ },
+ "windows": {
+  "version": "0.9.0",
+  "date": "2026-12-02T16:54:28Z",
+  "size": 8217692084,
+  "manifest": "https://github.com/meow3040/ayosh-download/releases/download/v0.9.0/manifest-windows.json",
+  "installer": "https://github.com/meow3040/ayosh-download/releases/download/v0.9.0/AYOSH-Setup.exe",
+  "installer_size": 10860117,
   "launcher_version": "1.0.1"
  }
 }
