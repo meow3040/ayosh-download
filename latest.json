@@ -1,17 +1,17 @@
 {
  "game": "AYOSH",
  "launcher": {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "page": "https://meow3040.github.io/ayosh-download/"
  },
- "updated": "2026-12-02T07:20:18Z",
+ "updated": "2026-12-02T07:36:07Z",
  "mac": {
   "version": "0.9.0",
   "date": "2026-12-02T07:07:45Z",
   "size": 8705742170,
   "manifest": "https://github.com/meow3040/ayosh-download/releases/download/v0.9.0/manifest-mac.json",
   "installer": "https://github.com/meow3040/ayosh-download/releases/download/v0.9.0/AYOSH-mac.dmg",
-  "installer_size": 13056668,
-  "launcher_version": "1.0.0"
+  "installer_size": 13060679,
+  "launcher_version": "1.0.1"
  }
 }
