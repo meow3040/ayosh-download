@@ -1,0 +1,1 @@
+window.AYOSH_SHOTS = [{"src": "assets/img/shot1.jpg", "alt": "AYOSH"}, {"src": "assets/img/shot2.jpg", "alt": "AYOSH"}, {"src": "assets/img/shot3.jpg", "alt": "AYOSH"}, {"src": "assets/img/shot4.jpg", "alt": "AYOSH"}, {"src": "assets/img/shot5.jpg", "alt": "AYOSH"}, {"src": "assets/img/shot6.jpg", "alt": "AYOSH"}];
