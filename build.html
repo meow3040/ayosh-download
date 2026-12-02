@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYOSH — בניית גרסת Windows</title>
+<meta name="description" content="בניית גרסת Windows של AYOSH על מחשב Windows עם Unreal Engine 5.8, בלחיצה אחת.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101014">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<style>
+  @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Heebo"; src: url("assets/fonts/Heebo-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  :root { --bg: #101014; --panel: #17171e; --field: #24242e; --line: #2c2c38; --accent: #ff3278; --accent-hover: #ff5c91;
+          --text: #f5f5f5; --muted: #9696a3; --good: #36d399; --radius: 6px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.65 "Heebo", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .top { border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font: 700 24px/1 "Barlow Condensed", sans-serif; letter-spacing: .14em; color: var(--text); direction: ltr; }
+  .brand::after { content: ""; display: block; height: 3px; margin-top: 3px; background: var(--accent); }
+  h1 { font: 800 34px/1.25 "Heebo", sans-serif; margin: 48px 0 8px; }
+  .kicker { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .08em; margin-top: 48px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 30px; border-radius: var(--radius);
+         background: var(--accent); color: #fff; font: 800 19px/1 "Heebo", sans-serif; }
+  .btn:hover { background: var(--accent-hover); color: #fff; }
+  .btn svg { width: 22px; height: 22px; fill: currentColor; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  h2 { font-size: 22px; margin: 44px 0 14px; }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; background: var(--panel); border-radius: var(--radius); padding: 16px 20px 16px 20px; display: grid; grid-template-columns: 36px 1fr; gap: 12px; }
+  ol.steps li::before { content: counter(s); font: 700 30px/1 "Barlow Condensed", sans-serif; color: var(--accent); }
+  ol.steps b { display: block; margin-bottom: 2px; }
+  ol.steps span { color: var(--muted); font-size: 15px; }
+  ul.req { margin: 0; padding: 0 20px 0 0; color: #d6d6de; }
+  ul.req li { margin: 4px 0; }
+  code { direction: ltr; unicode-bidi: isolate; background: var(--field); color: var(--text); padding: 2px 7px; border-radius: 4px; font-size: 14px; }
+  .note { margin-top: 16px; background: var(--panel); border-radius: var(--radius); padding: 16px 20px; color: var(--muted); font-size: 15px; border-right: 3px solid var(--accent); }
+  .status { margin-top: 14px; font-size: 15px; }
+  .status b { color: var(--good); }
+  footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="./">AYOSH</a><a href="./">חזרה לאתר</a></div></div>
+
+<main class="wrap">
+  <div class="kicker">למפתחי המשחק</div>
+  <h1>בניית גרסת Windows</h1>
+  <p class="lead">את גרסת ה-Windows של AYOSH בונים על מחשב Windows שמותקן בו Unreal Engine 5.8. קובץ אחד עושה הכול: מוריד את הקוד, בונה את המשחק, את המשגר ואת המתקין, ומעלה אותם לאתר הזה. אחר כך כל גרסה חדשה נבנית במחשב הזה לבד, פעם בשעה.</p>
+
+  <a class="btn" href="build/AYOSH-Windows-Build.bat" download>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zm8.3-1.13L21 3v8.5h-9.7zM3 12.5h7.4v7L3 18.5zm8.3 0H21V21l-9.7-1.37z"/></svg>
+    הורדת קובץ הבנייה ל-Windows
+  </a>
+  <div class="meta"><code>AYOSH-Windows-Build.bat</code> · קובץ קטן; הוא מוריד את <a href="build/windows-build.ps1">windows-build.ps1</a> ומריץ אותו</div>
+  <div class="status" id="status"></div>
+
+  <h2>מה צריך</h2>
+  <ul class="req">
+    <li>Windows 10 / 11 ו-Unreal Engine 5.8 מה-Epic Games Launcher</li>
+    <li>חשבון GitHub עם גישה לקוד של המשחק (<code>meow3040/ayosh</code>)</li>
+    <li>כ-60 GB פנויים בדיסק, וכל חלונות ה-Unreal Editor סגורים</li>
+  </ul>
+
+  <h2>איך מריצים</h2>
+  <ol class="steps">
+    <li><div><b>מורידים ולוחצים פעמיים</b><span>על <code>AYOSH-Windows-Build.bat</code>. אם Windows עוצר: "מידע נוסף" ← "הפעל בכל זאת".</span></div></li>
+    <li><div><b>מתחברים ל-GitHub</b><span>בפעם הראשונה נפתח דפדפן — מתחברים עם החשבון של המשחק. כלים חסרים (git, GitHub CLI, Python, Inno Setup) מותקנים לבד.</span></div></li>
+    <li><div><b>מחכים</b><span>הבנייה הראשונה לוקחת בערך שעה (המפה כולה עוברת עיבוד), וההעלאה עוד כמה דקות. החלון מראה מה קורה.</span></div></li>
+    <li><div><b>זהו</b><span>גרסת Windows מופיעה בעמוד הראשי, ושחקנים יכולים להוריד את <code>AYOSH-Setup.exe</code>. מעכשיו גרסה חדשה נבנית ועולה במחשב הזה לבד.</span></div></li>
+  </ol>
+  <div class="note">אם הקוד כבר נמצא במחשב (GitHub Desktop: <code>Documents\GitHub\ayosh</code>) הקובץ משתמש בו ומעדכן אותו; אחרת הוא מוריד אותו ל-<code>%USERPROFILE%\AYOSH-build\ayosh</code>. קבצי הבנייה נשמרים ב-<code>%LOCALAPPDATA%\AyoshRelease</code> (לא ב-OneDrive).</div>
+</main>
+
+<footer><div class="wrap">AYOSH · <a href="./">דף ההורדה</a> · <a href="https://github.com/meow3040/ayosh-download/releases">כל הגרסאות</a></div></footer>
+
+<script>
+fetch("latest.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (f) {
+  var el = document.getElementById("status");
+  if (!f) return;
+  var w = f.windows, m = f.mac;
+  el.innerHTML = (w ? "גרסת Windows באתר: <b>" + w.version + "</b>" : "גרסת Windows עוד לא באתר") +
+    (m ? " · גרסת Mac: <b>" + m.version + "</b>" : "");
+}).catch(function () {});
+</script>
+</body>
+</html>

@@ -337,7 +337,7 @@
 
 <footer>
   <div class="wrap">
-    <p>AYOSH <span id="foot-version"></span> · משחק עצמאי. כל הדמויות והאירועים במשחק בדיוניים. · <a href="https://github.com/meow3040/ayosh-download/releases">כל הגרסאות</a></p>
+    <p>AYOSH <span id="foot-version"></span> · משחק עצמאי. כל הדמויות והאירועים במשחק בדיוניים. · <a href="https://github.com/meow3040/ayosh-download/releases">כל הגרסאות</a> · <a href="build.html">בניית גרסת Windows</a></p>
     <p>נתוני מפה © תורמי OpenStreetMap (ODbL). מודל גובה: Copernicus DEM GLO-30 © DLR e.V. 2010-2014 ו-© Airbus Defence and Space GmbH 2014-2018, באדיבות תוכנית Copernicus של האיחוד האירופי ו-ESA. דמויות מבוססות על נכסי MakeHuman (CC0). גופנים: Barlow Condensed, Heebo, Noto Sans Hebrew (SIL Open Font License).</p>
     <p dir="ltr" style="text-align:right">AYOSH uses the Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.</p>
   </div>
@@ -397,7 +397,11 @@
     if (other && other.installer) {
       el("dl-other").innerHTML = '<a href="' + other.installer + '">להורדה ל-' + NAMES[otherKey] + "</a> · גרסה " + other.version;
     } else if (feed) {
-      el("dl-other").textContent = "גרסת " + NAMES[otherKey] + " — בקרוב";
+      el("dl-other").innerHTML = "גרסת " + NAMES[otherKey] + " — בקרוב" +
+        (otherKey === "windows" ? ' · <a href="build.html">בניית גרסת Windows</a>' : "");
+    }
+    if (!mine && os === "windows" && feed) {
+      el("dl-meta").innerHTML = 'הגרסה ל-Windows עוד לא עלתה. <a href="build.html">בניית גרסת Windows</a>';
     }
     ["mac", "windows"].forEach(function (k) {
       var f = feed && feed[k];
