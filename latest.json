@@ -1,10 +1,10 @@
 {
  "game": "AYOSH",
  "launcher": {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "page": "https://meow3040.github.io/ayosh-download/"
  },
- "updated": "2026-12-02T17:11:06Z",
+ "updated": "2026-12-03T10:26:34Z",
  "mac": {
   "version": "0.9.0",
   "date": "2026-12-02T07:07:45Z",
@@ -19,8 +19,10 @@
   "date": "2026-12-02T16:54:28Z",
   "size": 8217692084,
   "manifest": "https://github.com/meow3040/ayosh-download/releases/download/v0.9.0/manifest-windows.json",
-  "installer": "https://github.com/meow3040/ayosh-download/releases/download/v0.9.0/AYOSH-Setup.exe",
-  "installer_size": 10860117,
-  "launcher_version": "1.0.1"
+  "installer": "https://github.com/meow3040/ayosh-download/releases/download/launcher-v1.1.0/AYOSH-Setup.exe",
+  "installer_size": 11793590,
+  "launcher_version": "1.1.0",
+  "installer_sha256": "4c12d455dfbcb0a93448d5599065629c8738a80d9a526f59c7d2b097f998c6da",
+  "portable": "https://github.com/meow3040/ayosh-download/releases/download/launcher-v1.1.0/AYOSH-Windows-portable-1.1.0.zip"
  }
 }
