@@ -1,0 +1,12 @@
+{
+ "game": "AYOSH",
+ "channel": "beta",
+ "windows": {
+  "installer": "https://github.com/meow3040/ayosh-download/releases/download/launcher-v1.1.0-beta.1/AYOSH-Setup.exe",
+  "installer_size": 11793544,
+  "installer_sha256": "d451b654d186fcb8d041f8f8e749c08e14abbf44107b4205abaeaf6be6d52486",
+  "launcher_version": "1.1.0-beta.1",
+  "portable": "https://github.com/meow3040/ayosh-download/releases/download/launcher-v1.1.0-beta.1/AYOSH-Windows-portable-1.1.0-beta.1.zip"
+ },
+ "updated": "2026-12-03T10:05:22Z"
+}
